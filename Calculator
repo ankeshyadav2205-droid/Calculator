@@ -1,0 +1,46 @@
+using System;
+
+namespace CalculatorApp
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Simple Calculator");
+            Console.WriteLine("1. Add");
+            Console.WriteLine("2. Subtract");
+            Console.WriteLine("3. Multiply");
+            Console.WriteLine("4. Divide");
+
+            Console.Write("Choose operation (1-4): ");
+            int choice = Convert.ToInt32(Console.ReadLine());
+
+            Console.Write("Enter num1: ");
+            double num1 = Convert.ToDouble(Console.ReadLine());
+            Console.Write("Enter num2: ");
+            double num2 = Convert.ToDouble(Console.ReadLine());
+
+            switch (choice)
+            {
+                case 1:
+                    Console.WriteLine($"Result: {num1 + num2}");
+                    break;
+                case 2:
+                    Console.WriteLine($"Result: {num1 - num2}");
+                    break;
+                case 3:
+                    Console.WriteLine($"Result: {num1 * num2}");
+                    break;
+                case 4:
+                    if (num2 != 0)
+                        Console.WriteLine($"Result: {num1 / num2}");
+                    else
+                        Console.WriteLine("Error: Divide by zero!");
+                    break;
+                default:
+                    Console.WriteLine("Invalid choice");
+                    break;
+            }
+        }
+    }
+}
